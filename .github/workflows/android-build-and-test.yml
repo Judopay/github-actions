@@ -11,6 +11,8 @@ jobs:
     steps:
     - name: Checkout Code
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # Sonar needs the history to find the lines a PR changed
     - name: Set up Ruby
       uses: Judopay/github-actions/actions/setup-ruby@master
     - name: Setup Gradle

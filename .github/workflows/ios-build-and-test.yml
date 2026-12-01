@@ -24,6 +24,8 @@ jobs:
         xcode-version: '26.2'
     - name: Checkout Code
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # Sonar needs the history to find the lines a PR changed
     - name: Set up SSH Key
       uses: Judopay/github-actions/actions/ssh-agent@master
       with:
