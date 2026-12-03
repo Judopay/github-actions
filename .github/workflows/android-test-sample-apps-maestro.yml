@@ -145,8 +145,8 @@ jobs:
           adb logcat -c || true
           # Captured on the device so an adb reset cannot truncate it. -f appends, hence the rm; stdio is detached or adb shell never returns.
           adb shell rm -f /data/local/tmp/logcat.txt
-          # -b adds the events buffer, which holds the activity lifecycle and process kill events with their reasons.
-          adb shell "nohup logcat -b main,system,crash,events -v threadtime -f /data/local/tmp/logcat.txt </dev/null >/dev/null 2>&1 &"
+          # -b replaces the default buffers (main, system, crash, kernel), so they are listed alongside events, which holds the activity lifecycle and process kill events with their reasons.
+          adb shell "nohup logcat -b main,system,crash,kernel,events -v threadtime -f /data/local/tmp/logcat.txt </dev/null >/dev/null 2>&1 &"
           # maestro-runner's driver has twice stalled for an hour right after probing the Google app's frozen WebView. The grep fails the step if the disable did not take.
           adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox
           adb shell pm list packages -d | grep -q 'package:com.google.android.googlequicksearchbox'
