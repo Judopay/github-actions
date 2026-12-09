@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: 1.1.31
+      sdk_repository:
+        description: Repository whose sample app is tested, when that is not the caller
+        required: false
+        type: string
+        default: ''
       simulator_device:
         description: Simulator device type to run the tests on
         required: false
@@ -56,6 +61,8 @@ on:
       staging_domain:
         required: false
         description: Staging environment domain name, needed for staging builds
+env:
+  SDK_REPOSITORY: ${{ inputs.sdk_repository || github.repository }}
 jobs:
   maestro_tests:
     runs-on: macos-15
@@ -66,6 +73,8 @@ jobs:
         xcode-version: '26.2'
     - name: Checkout Code
       uses: actions/checkout@v4
+      with:
+        repository: ${{ env.SDK_REPOSITORY }}
     - name: Set up SSH Key
       uses: Judopay/github-actions/actions/ssh-agent@master
       with:
@@ -164,7 +173,7 @@ jobs:
       env:
         # The service account cannot delete, which parallel composite uploads need.
         CLOUDSDK_STORAGE_PARALLEL_COMPOSITE_UPLOAD_ENABLED: 'False'
-        REPORT_PATH: opnf-test-results/maestro/${{ github.repository }}/${{ github.run_id }}/${{ github.run_attempt }}/ios-${{ inputs.flavor }}
+        REPORT_PATH: opnf-test-results/maestro/${{ env.SDK_REPOSITORY }}/${{ github.run_id }}/${{ github.run_attempt }}/ios-${{ inputs.flavor }}
       run: |
         shopt -s nullglob
         reports=("$RUNNER_TEMP"/reports/*/report.html)
@@ -181,4 +190,4 @@ jobs:
       run: |
         test -f "$LOG_FILE" || { echo 'No simulator log was captured.'; exit 0; }
         gzip -c "$LOG_FILE" > "$LOG_FILE.gz"
-        gcloud storage cp "$LOG_FILE.gz" "gs://${{ vars.firebase_results_bucket }}/maestro-logs/${{ github.repository }}/${{ github.run_id }}/${{ github.run_attempt }}/simulator-${{ inputs.flavor }}.log.gz"
+        gcloud storage cp "$LOG_FILE.gz" "gs://${{ vars.firebase_results_bucket }}/maestro-logs/${{ env.SDK_REPOSITORY }}/${{ github.run_id }}/${{ github.run_attempt }}/simulator-${{ inputs.flavor }}.log.gz"
