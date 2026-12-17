@@ -15,6 +15,23 @@ on:
       google_cloud_service_account_key:
         description: JSON key for Google Cloud service account for Firebase authentication
         required: true
+      # Passed to the tests when they run rather than compiled into the APKs, which are uploaded as public artifacts.
+      # Optional, so callers whose tests do not need them are unaffected.
+      mobile_testing_judo_api_secret:
+        required: false
+        description: Judo API secret the instrumented tests authenticate with
+      mobile_testing_judo_api_token:
+        required: false
+        description: Judo API token the instrumented tests authenticate with
+      mobile_testing_judo_id:
+        required: false
+        description: Judo ID the instrumented tests transact against
+      mobile_testing_ravelin_mock_server_url:
+        required: false
+        description: Ravelin mock server URL for the instrumented tests
+      mobile_testing_ravelin_public_key:
+        required: false
+        description: Ravelin public key for the instrumented tests
 jobs:
   test_sample_apps:
     runs-on: ubuntu-24.04
@@ -42,6 +59,11 @@ jobs:
         FIREBASE_MATRIX_LABEL: ${{ inputs.firebase_matrix_label }}
         FIREBASE_TEST_RESULTS_BUCKET: ${{ vars.firebase_results_bucket }}
         FL_OUTPUT_DIR: ${{ runner.temp }}/fastlane_output
+        JUDO_API_ID: ${{ secrets.mobile_testing_judo_id }}
+        JUDO_API_SECRET: ${{ secrets.mobile_testing_judo_api_secret }}
+        JUDO_API_TOKEN: ${{ secrets.mobile_testing_judo_api_token }}
+        RAVELIN_MOCK_SERVER_URL: ${{ secrets.mobile_testing_ravelin_mock_server_url }}
+        RSA_PUBLIC_KEY: ${{ secrets.mobile_testing_ravelin_public_key }}
       with:
         lane: test_sample_apps_firebase
         options: ${{ inputs.fastlane_options }}
