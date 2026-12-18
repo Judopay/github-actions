@@ -79,17 +79,9 @@ jobs:
         ANDROID_SIGNING_CERTIFICATE: ${{ secrets.android_app_signing_certificate_base64 }}
         ANDROID_KEYSTORE_PASSWORD: ${{ secrets.android_app_signing_keystore_password }}
         DEVICEDNA_SAMPLE_APP_GOOGLE_SERVICES_JSON_B64: ${{ secrets.android_devicedna_sample_app_google_services_json_base64 }}
-        FABRICK3DS_API_SECRET: ${{ secrets.fabrick_3ds_judo_api_secret }}
-        FABRICK3DS_API_TOKEN: ${{ secrets.fabrick_3ds_judo_api_token }}
-        FABRICK3DS_JUDO_ID: ${{ secrets.fabrick_3ds_judo_id }}
         FL_OUTPUT_DIR: ${{ runner.temp }}/fastlane_output
-        JUDO_API_ID: ${{ secrets.mobile_testing_judo_id }}
-        JUDO_API_SECRET: ${{ secrets.mobile_testing_judo_api_secret }}
-        JUDO_API_TOKEN: ${{ secrets.mobile_testing_judo_api_token }}
         JUDOKIT_PROD_SAMPLE_APP_GOOGLE_SERVICES_JSON_B64: ${{ secrets.android_judokit_prod_sample_app_google_services_json_base64 }}
         JUDOKIT_STAGING_SAMPLE_APP_GOOGLE_SERVICES_JSON_B64: ${{ secrets.android_judokit_staging_sample_app_google_services_json_base64 }}
-        RAVELIN_MOCK_SERVER_URL: ${{ secrets.mobile_testing_ravelin_mock_server_url }}
-        RSA_PUBLIC_KEY: ${{ secrets.mobile_testing_ravelin_public_key }}
         STAGING_HOST_NAME: ${{ secrets.staging_domain }}
         THREEDS2_SAMPLE_APP_GOOGLE_SERVICES_JSON_B64: ${{ secrets.android_3ds2_sample_app_google_services_json_base64 }}
       with:
