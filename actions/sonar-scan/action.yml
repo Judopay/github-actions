@@ -41,8 +41,8 @@ runs:
     with:
       args: >
         ${{ steps.sonar-prep.outputs.SONAR_ARGS }}
-  - name: Sonar Scan Pull Request .NET
-    if: github.event_name == 'pull_request' && inputs.dotnet-project == 'true'
+  - name: Sonar Scan .NET
+    if: (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'master')) && inputs.dotnet-project == 'true'
     uses: highbyte/sonarscan-dotnet@v2.5.1
     env:
       SONAR_TOKEN: ${{ inputs.sonar-token }}
