@@ -48,7 +48,7 @@ runs:
       SONAR_TOKEN: ${{ inputs.sonar-token }}
     with:
       sonarProjectKey: ${{ steps.sonar-prep.outputs.SONAR_PROJECT_KEY }}
-      sonarProjectName: ${{ steps.sonar-prep.outputs.SONAR_PROJECT_KEY }}
+      sonarProjectName: ${{ github.event.repository.name }}
       sonarOrganization: ${{ steps.sonar-prep.outputs.SONAR_ORGANIZATION }}
       dotnetBuildArguments: -c Release
       dotnetTestArguments: /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
